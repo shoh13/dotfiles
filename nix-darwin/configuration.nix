@@ -52,5 +52,11 @@
   # どの世代がどのコミットから作られたか darwin-rebuild --list-generations で辿れるようにする
   system.configurationRevision = self.rev or self.dirtyRev or null;
 
+  # Tailscale を nix-darwin のサービス（pkgs.tailscale CLI + com.tailscale.tailscaled
+  # LaunchDaemon + /etc/resolver/ts.net）で宣言的に管理する。
+  # CLI（tailscale up / status / funnel 等）は /run/current-system/sw/bin に配置される。
+  # App Store 版 / Homebrew cask 版 GUI アプリとはデーモンが競合するため併用しない。
+  services.tailscale.enable = true;
+
   programs.zsh.enable = true;
 }
