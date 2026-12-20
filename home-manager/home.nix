@@ -9,6 +9,7 @@
     ./emacs.nix
     ./nvim.nix
     ./orca.nix
+    ./claude-code.nix
   ];
 
   home.username = username;
