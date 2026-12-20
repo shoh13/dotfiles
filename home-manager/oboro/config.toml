@@ -1,0 +1,17 @@
+# setup-oboro が書く。秘密の値は書かない。
+
+[org]
+# org-roam のノートの置き場（org-roam-directory）。使うスキル: org-file-conventions
+dir = "~/repo/05_org"
+# 手でタイトルを入れて作るメモの置き場。使うスキル: org-file-conventions
+memo_dir = "~/repo/05_org/roam"
+# capture テンプレートを定義しているファイル。使うスキル: org-file-conventions
+capture_config = "~/dotfiles/home-manager/doom.d/config.org"
+# org-capture-templates の、手でタイトルを入れて作るメモのキー。使うスキル: org-file-conventions
+memo_template = "m"
+# org-roam-capture-templates の、ノード検索から作るときのキー。使うスキル: org-file-conventions
+node_template = "d"
+
+[kataribe]
+# 成果物（動画、スライドなど）と立ち絵素材の置き場。成果物はこの下の <プロジェクトのディレクトリ名>-<パスから作る8文字> に出し、立ち絵素材はこの下の assets/（または直下）から読む。コマンドの --out があれば出力先はそちらを使う。使うスキル: kataribe
+output_dir = "~/Documents/kataribe"

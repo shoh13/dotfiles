@@ -10,6 +10,7 @@
     ./nvim.nix
     ./orca.nix
     ./claude-code.nix
+    ./agents.nix
   ];
 
   home.username = username;

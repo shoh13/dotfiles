@@ -4,7 +4,12 @@
 # Orca（orca.nix）と同様に、Nix は「未導入時だけ公式インストーラで入れる」ことを保証し、
 # 以降のバージョン更新は Claude Code 自身の自動更新に任せる方針とする。
 # PATH（~/.local/bin）は shell.nix の home.sessionPath で設定済み。
-{ pkgs, lib, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
 let
   installClaudeCode = pkgs.writeShellScript "install-claude-code" ''
     set -u
@@ -44,4 +49,10 @@ in
   home.activation.installClaudeCode = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     run ${installClaudeCode} || echo "warning: installClaudeCode が失敗したが続行する" >&2
   '';
+
+  # PreToolUse(Bash) の curl ガードフック。
+  # 手元から直接編集できるように mkOutOfStoreSymlink で ~/dotfiles 配下の実ファイルへ
+  # 接続し、実行権限（0755）は git 追跡される実ファイル側で維持する。
+  home.file.".claude/hooks/curl-guard.sh".source =
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/home-manager/claude/hooks/curl-guard.sh";
 }
