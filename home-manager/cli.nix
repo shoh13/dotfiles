@@ -8,9 +8,14 @@
     # Build / system libs
     cmake
     coreutils
+    gnumake
+    gnugrep
+    gnused
+    gnutar
     libtool
     libyaml
     shellcheck
+    texinfo
     zstd
 
     # CLI tools（gh は git.nix の programs.gh で管理）
@@ -19,6 +24,7 @@
     neovim
     screen
     tree-sitter
+    wrangler
     _7zz
 
     # Networking
@@ -34,7 +40,7 @@
 
     # Languages
     # 言語ランタイムは当面 nix で直接管理する（mise には移行しない方針。これから育てていく）。
-    agda
+    (agda.withPackages (p: [ p.standard-library ]))
     bun
     nodejs_24
     # +jupyter（emacs-jupyter）用に jupyter/ipykernel 込みで入れる
@@ -61,6 +67,13 @@
   home.activation.installNtn = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     if [ ! -f "$HOME/.local/bin/ntn" ]; then
       PATH="${pkgs.nodejs_24}/bin:$PATH" ${pkgs.nodejs_24}/bin/npm install -g ntn --prefix "$HOME/.local"
+    fi
+  '';
+
+  # clasp（Google Apps Script CLI）も nixpkgs / homebrew 未対応のため npm グローバルインストールで管理
+  home.activation.installClasp = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    if [ ! -f "$HOME/.local/bin/clasp" ]; then
+      PATH="${pkgs.nodejs_24}/bin:$PATH" ${pkgs.nodejs_24}/bin/npm install -g @google/clasp --prefix "$HOME/.local"
     fi
   '';
 }
