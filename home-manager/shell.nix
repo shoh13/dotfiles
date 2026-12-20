@@ -1,5 +1,9 @@
 # zsh とシェル系ツール一式。
-{ pkgs, ... }:
+{
+  config,
+  pkgs,
+  ...
+}:
 {
   home.sessionVariables = {
     EDITOR = "emacsclient -t -a 'emacs'";
@@ -45,10 +49,15 @@
     enableZshIntegration = true;
   };
 
+  # programs.atuin.settings は /nix/store の読み取り専用 TOML を生成するため使わず、
+  # 外部ツール・手元からの直接編集を受け入れられるよう mkOutOfStoreSymlink で管理する。
   programs.atuin = {
     enable = true;
     enableZshIntegration = true;
   };
+
+  xdg.configFile."atuin/config.toml".source =
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/home-manager/atuin/config.toml";
 
   programs.starship = {
     enable = true;

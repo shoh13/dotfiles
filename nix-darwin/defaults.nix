@@ -6,6 +6,12 @@
 {
   system.defaults = {
     NSGlobalDomain = {
+      # 外観・表示・時刻
+      AppleInterfaceStyle = "Dark";
+      AppleShowAllExtensions = true;
+      AppleShowScrollBars = "Always";
+      AppleICUForce24HourTime = true;
+
       # キー長押しでアクセント文字メニューを出さず、キーリピートを優先する（vim 等で重要）
       ApplePressAndHoldEnabled = false;
 
@@ -25,17 +31,45 @@
       autohide = true; # Dock を自動的に隠す
       tilesize = 57; # アイコンサイズ
       magnification = true; # カーソルを乗せたとき拡大
+      largesize = 80; # 拡大時のアイコンサイズ
       orientation = "bottom";
+      mru-spaces = false; # 操作状況に応じて操作スペースを自動的に並べ替えない
+      expose-group-apps = true; # Mission Control でウィンドウをアプリごとにグループ化
     };
 
     finder = {
       FXPreferredViewStyle = "clmv"; # カラム表示
       FXDefaultSearchScope = "SCev"; # 検索は This Mac（全体）
+      ShowPathbar = true; # パスバーを表示
+      ShowStatusBar = true; # ステータスバーを表示
+      ShowHardDrivesOnDesktop = true;
+      ShowExternalHardDrivesOnDesktop = true;
+      ShowRemovableMediaOnDesktop = true;
+    };
+
+    menuExtraClock = {
+      IsAnalog = false;
+      Show24Hour = true;
+      ShowDate = 1; # 日付を常に表示
+      ShowDayOfWeek = true;
+    };
+
+    WindowManager = {
+      EnableTiledWindowMargins = false; # タイル表示ウィンドウ間の余白を無効化
+      GloballyEnabled = false; # ステージマネージャ無効
     };
 
     trackpad = {
       Clicking = true; # タップでクリック
     };
+  };
+
+  # 内蔵キーボード（1452-641-0）で設定している Caps Lock → Control のリマップを宣言化する。
+  # hidutil 経由で全キーボードに適用されるため、旧外付けキーボードのみに設定されていた
+  # Left/Right Control の無効化は含めず、安全な Caps Lock → Control のみ有効にする。
+  system.keyboard = {
+    enableKeyMapping = true;
+    remapCapsLockToControl = true;
   };
 
   # system.defaults の一部（Dock の autohide 等）は再ログインまで反映されない。

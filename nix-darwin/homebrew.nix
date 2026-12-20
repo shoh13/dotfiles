@@ -35,10 +35,15 @@
     # 手動 `brew bundle` 実行時にも Nix 生成の Brewfile を使わせる
     global.brewfile = true;
 
-    taps = [
-      "d12frosted/emacs-plus"
-      "dominion525/tap" # ⌘英かな（iMasanari 版のフォーク）の cask。homebrew-cask 本体のは無効化済み
-    ];
+    # Homebrew 6 系では `cleanup = "zap"`（`brew bundle cleanup --force`）のたびに
+    # `~/.homebrew/trust.json` が Brewfile 内の `trusted: true` 宣言だけで上書きされる。
+    # 現在の nix-darwin の `homebrew.taps` は `trusted` オプション未対応のため、
+    # サードパーティ tap は `extraConfig` で `trusted: true` 付きで直接宣言する。
+    taps = [ ];
+    extraConfig = ''
+      tap "d12frosted/emacs-plus", trusted: true
+      tap "dominion525/tap", trusted: true # ⌘英かな（iMasanari 版のフォーク）の cask。homebrew-cask 本体のは無効化済み
+    '';
 
     brews = [
       # --- Emacs / Doom 本体とビルド依存（nixpkgs では代替しづらい） ---
@@ -108,28 +113,42 @@
     #
     # 取り込み済みなら brew bundle は already-installed と認識する。
     casks = [
+      # --- フォント（nixpkgs 未収録のため Homebrew Cask で管理） ---
+      "font-bebas-neue"
+      "font-dela-gothic-one"
       "font-hack-nerd-font"
       "font-juliamono"
+      "font-line-seed-jp"
+      "font-mochiy-pop-one"
       "font-rambla"
+      "font-rocknroll-one"
+      "font-zen-kaku-gothic-new"
+      "font-zen-maru-gothic"
+
+      # Google Antigravity CLI（ターミナルから使う `agy`）。公式 cask（token は "antigravity-cli"）。
+      # agy 自身の自動更新は無効化されており、更新は brew upgrade --cask antigravity-cli で行う。
+      "antigravity-cli"
 
       # --- 実機の /Applications を調査して cask 化できたもの ---
       "appcleaner"
       "aside"
       "brave-browser"
-      "claude"
-      "cmux" # Ghostty ベースのターミナル。homebrew-cask 本体に統合済みで tap 不要
       "discord"
-      "docker"
+      "docker-desktop"
       "eagle"
-      "figma"
-      "google-chrome"
       "hiddenbar" # .app 名は "Hidden Bar" だが cask token は "hiddenbar"
       "keycastr"
       "menubarx"
+      "minecraft"
       "notion"
+      "obs"
       "one-switch"
       "raycast" # "Raycast Beta.app"（bundle id が別系統の次世代版）は cask が無いので対象外
+      "spotify"
+      "thebrowsercompany-dia" # .app 名は "Dia.app"
+      "visual-studio-code"
       "yoink"
+      "zoom"
 
       # --- 個人 tap（homebrew-cask 本体未収録） ---
       # ⌘英かな。実機は dominion525 版のフォーク（アプリ内アップデートあり）。

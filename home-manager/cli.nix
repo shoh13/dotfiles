@@ -8,12 +8,18 @@
     # Build / system libs
     cmake
     coreutils
+    gnumake
+    gnugrep
+    gnused
+    gnutar
     libtool
     libyaml
     shellcheck
+    texinfo
     zstd
 
     # CLI tools（gh は git.nix の programs.gh で管理）
+    google-clasp
     jq
     difftastic
     neovim
@@ -34,11 +40,16 @@
 
     # Languages
     # 言語ランタイムは当面 nix で直接管理する（mise には移行しない方針。これから育てていく）。
-    agda
+    (agda.withPackages (p: [ p.standard-library ]))
     bun
     nodejs_24
     # +jupyter（emacs-jupyter）用に jupyter/ipykernel 込みで入れる
-    (python314.withPackages (ps: with ps; [ jupyter ipykernel ]))
+    (python314.withPackages (
+      ps: with ps; [
+        jupyter
+        ipykernel
+      ]
+    ))
     ruby_4_0
     uv
 
@@ -61,6 +72,16 @@
   home.activation.installNtn = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     if [ ! -f "$HOME/.local/bin/ntn" ]; then
       PATH="${pkgs.nodejs_24}/bin:$PATH" ${pkgs.nodejs_24}/bin/npm install -g ntn --prefix "$HOME/.local"
+    fi
+  '';
+
+  # wrangler（Cloudflare Workers CLI）は nixpkgs 版が aarch64-darwin でキャッシュ未提供かつ
+  # サンドボックス内 tsup ビルドで EBADF 失敗するため、npm グローバルインストールで管理する。
+  # ネットワーク障害等で失敗しても後続の activation（setupLaunchAgents 等）を止めないよう非致命にする。
+  home.activation.installWrangler = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    if [ ! -f "$HOME/.local/bin/wrangler" ]; then
+      PATH="${pkgs.nodejs_24}/bin:$PATH" ${pkgs.nodejs_24}/bin/npm install -g wrangler --prefix "$HOME/.local" \
+        || echo "warning: installWrangler が失敗したが続行する" >&2
     fi
   '';
 }
