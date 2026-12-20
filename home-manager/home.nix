@@ -11,6 +11,7 @@
     ./orca.nix
     ./claude-code.nix
     ./agents.nix
+    ./mcp-services.nix
   ];
 
   home.username = username;
