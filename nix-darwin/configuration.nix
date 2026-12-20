@@ -19,9 +19,17 @@
   # allowUnfree = true は広すぎるので使わない。
   nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [ "symbola" ];
 
-  # Emacs のフォールバックフォント。無いと特定文字の描画で Emacs がクラッシュ／低速化する
-  # （doom doctor の警告）。macOS ではフォントは /Library/Fonts/Nix Fonts に置かれる。
-  fonts.packages = [ pkgs.symbola ];
+  # macOS ではフォントは /Library/Fonts/Nix Fonts に置かれるため ~/Library/Fonts と衝突しない。
+  # - symbola: Emacs のフォールバックフォント（doom doctor 警告・特定文字描画対策）
+  # - hackgen-nf-font / udev-gothic-nf / noto-fonts / noto-fonts-cjk-sans:
+  #   従来 ~/Library/Fonts へ手動配置していた主要開発・日本語フォントを Nix 管理へ移行
+  fonts.packages = with pkgs; [
+    symbola
+    hackgen-nf-font
+    udev-gothic-nf
+    noto-fonts
+    noto-fonts-cjk-sans
+  ];
 
   # 後方非互換なデフォルト変更を条件分岐させるための値。未設定だと評価エラーになる。
   system.stateVersion = 6;

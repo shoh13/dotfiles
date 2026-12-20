@@ -113,9 +113,17 @@
     #
     # 取り込み済みなら brew bundle は already-installed と認識する。
     casks = [
+      # --- フォント（nixpkgs 未収録のため Homebrew Cask で管理） ---
+      "font-bebas-neue"
+      "font-dela-gothic-one"
       "font-hack-nerd-font"
       "font-juliamono"
+      "font-line-seed-jp"
+      "font-mochiy-pop-one"
       "font-rambla"
+      "font-rocknroll-one"
+      "font-zen-kaku-gothic-new"
+      "font-zen-maru-gothic"
 
       # Google Antigravity CLI（ターミナルから使う `agy`）。公式 cask（token は "antigravity-cli"）。
       # agy 自身の自動更新は無効化されており、更新は brew upgrade --cask antigravity-cli で行う。
@@ -131,10 +139,16 @@
       "hiddenbar" # .app 名は "Hidden Bar" だが cask token は "hiddenbar"
       "keycastr"
       "menubarx"
+      "minecraft"
       "notion"
+      "obs"
       "one-switch"
       "raycast" # "Raycast Beta.app"（bundle id が別系統の次世代版）は cask が無いので対象外
+      "spotify"
+      "thebrowsercompany-dia" # .app 名は "Dia.app"
+      "visual-studio-code"
       "yoink"
+      "zoom"
 
       # --- 個人 tap（homebrew-cask 本体未収録） ---
       # ⌘英かな。実機は dominion525 版のフォーク（アプリ内アップデートあり）。
