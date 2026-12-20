@@ -19,6 +19,7 @@
     zstd
 
     # CLI tools（gh は git.nix の programs.gh で管理）
+    google-clasp
     jq
     difftastic
     neovim
@@ -74,18 +75,13 @@
     fi
   '';
 
-  # clasp（Google Apps Script CLI）も nixpkgs / homebrew 未対応のため npm グローバルインストールで管理
-  home.activation.installClasp = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    if [ ! -f "$HOME/.local/bin/clasp" ]; then
-      PATH="${pkgs.nodejs_24}/bin:$PATH" ${pkgs.nodejs_24}/bin/npm install -g @google/clasp --prefix "$HOME/.local"
-    fi
-  '';
-
   # wrangler（Cloudflare Workers CLI）は nixpkgs 版が aarch64-darwin でキャッシュ未提供かつ
-  # サンドボックス内 tsup ビルドで EBADF 失敗するため、clasp 等と同様に npm グローバルインストールで管理
+  # サンドボックス内 tsup ビルドで EBADF 失敗するため、npm グローバルインストールで管理する。
+  # ネットワーク障害等で失敗しても後続の activation（setupLaunchAgents 等）を止めないよう非致命にする。
   home.activation.installWrangler = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     if [ ! -f "$HOME/.local/bin/wrangler" ]; then
-      PATH="${pkgs.nodejs_24}/bin:$PATH" ${pkgs.nodejs_24}/bin/npm install -g wrangler --prefix "$HOME/.local"
+      PATH="${pkgs.nodejs_24}/bin:$PATH" ${pkgs.nodejs_24}/bin/npm install -g wrangler --prefix "$HOME/.local" \
+        || echo "warning: installWrangler が失敗したが続行する" >&2
     fi
   '';
 }
