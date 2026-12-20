@@ -36,7 +36,12 @@ let
     fi
 
     # 公式スクリプトは curl / shasum 等に加え、あれば jq・zstd を使って高速展開する
-    if ! PATH="${lib.makeBinPath [ pkgs.jq pkgs.zstd ]}:/usr/bin:/bin:$PATH" /bin/bash "$tmp/install.sh"; then
+    if ! PATH="${
+      lib.makeBinPath [
+        pkgs.jq
+        pkgs.zstd
+      ]
+    }:/usr/bin:/bin:$PATH" /bin/bash "$tmp/install.sh"; then
       warn "公式インストーラの実行に失敗した。Claude Code のインストールを飛ばす"
       exit 0
     fi

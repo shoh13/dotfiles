@@ -24,7 +24,6 @@
     neovim
     screen
     tree-sitter
-    wrangler
     _7zz
 
     # Networking
@@ -44,7 +43,12 @@
     bun
     nodejs_24
     # +jupyter（emacs-jupyter）用に jupyter/ipykernel 込みで入れる
-    (python314.withPackages (ps: with ps; [ jupyter ipykernel ]))
+    (python314.withPackages (
+      ps: with ps; [
+        jupyter
+        ipykernel
+      ]
+    ))
     ruby_4_0
     uv
 
@@ -74,6 +78,14 @@
   home.activation.installClasp = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     if [ ! -f "$HOME/.local/bin/clasp" ]; then
       PATH="${pkgs.nodejs_24}/bin:$PATH" ${pkgs.nodejs_24}/bin/npm install -g @google/clasp --prefix "$HOME/.local"
+    fi
+  '';
+
+  # wrangler（Cloudflare Workers CLI）は nixpkgs 版が aarch64-darwin でキャッシュ未提供かつ
+  # サンドボックス内 tsup ビルドで EBADF 失敗するため、clasp 等と同様に npm グローバルインストールで管理
+  home.activation.installWrangler = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    if [ ! -f "$HOME/.local/bin/wrangler" ]; then
+      PATH="${pkgs.nodejs_24}/bin:$PATH" ${pkgs.nodejs_24}/bin/npm install -g wrangler --prefix "$HOME/.local"
     fi
   '';
 }
